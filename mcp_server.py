@@ -96,7 +96,8 @@ def check_gdb_blocked():
     """检查GDB是否处于阻塞状态（正在运行）"""
     return gdb_tools.check_gdb_blocked()
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server"""
     logger.info("启动GDB MCP服务器")
     try:
         mcp.run()
@@ -105,3 +106,6 @@ if __name__ == "__main__":
     except Exception as e:
         logger.error(f"GDB MCP服务器错误: {str(e)}")
         logger.error(traceback.format_exc())
+
+if __name__ == "__main__":
+    main()

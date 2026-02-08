@@ -1,5 +1,5 @@
 [project]
-name = "gdb-mcp-server"
+name = "iflow-mcp_yywz1999-gdb-mcp-server"
 version = "0.2.0"
 description = "GDB Model Context Protocol Server for AI-assisted debugging"
 readme = "README.md"
@@ -8,6 +8,13 @@ dependencies = [
     "fastmcp>=0.1.0",
     "pexpect>=4.8.0",
 ]
+
+[project.scripts]
+gdb-mcp-server = "mcp_server:main"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "gdb_tools"]
+packages = ["comm_methods"]
 
 [project.optional-dependencies]
 windows = [
